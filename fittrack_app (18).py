@@ -5579,7 +5579,7 @@ def teacher_dashboard():
             st.warning(f"⚠️ {len(unassigned)} student(s) not assigned to a house")
             st.write("Go to 'Student List' tab to assign houses.")
     
-    with tab2:
+    with tab3:
         st.subheader("Class Overview")
         
         # Stats
@@ -5698,7 +5698,7 @@ def teacher_dashboard():
         else:
             st.success("✅ All students doing well!")
     
-    with tab5:
+    with tab4:
         st.subheader("Student List")
         
         if not students_data:
@@ -5778,7 +5778,7 @@ def teacher_dashboard():
                                 st.success(f"Removed {student['name']} from class")
                                 st.rerun()
     
-    with tab2:
+    with tab5:
         st.subheader("Performance Analysis")
         
         if not students_data:
@@ -5857,7 +5857,7 @@ def teacher_dashboard():
             df_weeks = pd.DataFrame(weeks_data)
             st.line_chart(df_weeks.set_index('Week'))
     
-    with tab4:
+    with tab6:
         st.subheader("Export Class Reports")
         
         st.write("### 📊 Google Sheets Export")
