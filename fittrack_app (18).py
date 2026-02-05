@@ -187,95 +187,168 @@ def update_user_data(data):
     save_users(st.session_state.users_data)
 
 # NAPFA grading standards
+# Format: [Grade A, B, C, D, E cutoffs], reverse scoring (True for time-based)
 NAPFA_STANDARDS = {
     12: {
         'm': {
-            'SU': [[36,32,28,24,20], False],
-            'SBJ': [[198,190,182,174,166], False],
-            'SAR': [[39,37,34,30,25], False],
-            'PU': [[6,5,4,3,2], False],
-            'SR': [[10.8,11.2,11.6,12.1,12.6], True],
-            'RUN': [[9.67,10.42,11.17,12.0,12.75], True]
+            'SU': [[41,36,32,27,22], False],
+            'SBJ': [[202,189,176,163,150], False],
+            'SAR': [[39,36,32,28,23], False],
+            'PU': [[24,21,16,11,5], False],
+            'SR': [[10.4,10.9,11.3,11.7,12.2], True],
+            'RUN': [[12.01,13.10,14.20,15.30,16.50], True]
         },
         'f': {
             'SU': [[29,25,21,17,13], False],
             'SBJ': [[167,159,150,141,132], False],
             'SAR': [[39,37,34,30,25], False],
             'PU': [[15,13,10,7,3], False],
-            'SR': [[11.5,11.9,12.4,12.9,13.5], True],
-            'RUN': [[11.0,11.75,12.67,13.42,14.42], True]
+            'SR': [[11.5,11.9,12.3,12.7,13.2], True],
+            'RUN': [[14.41,15.40,16.40,17.40,18.40], True]
         }
     },
     13: {
         'm': {
-            'SU': [[38,34,30,26,22], False],
-            'SBJ': [[208,200,192,184,176], False],
-            'SAR': [[40,38,35,31,26], False],
-            'PU': [[8,7,6,5,4], False],
-            'SR': [[10.5,10.9,11.3,11.8,12.3], True],
-            'RUN': [[9.33,10.08,10.83,11.67,12.42], True]
+            'SU': [[42,38,34,29,25], False],
+            'SBJ': [[214,202,189,176,164], False],
+            'SAR': [[41,38,34,30,25], False],
+            'PU': [[25,22,17,12,7], False],
+            'SR': [[10.3,10.7,11.1,11.5,11.9], True],
+            'RUN': [[11.31,12.30,13.40,14.50,16.00], True]
         },
         'f': {
-            'SU': [[31,27,23,19,15], False],
-            'SBJ': [[172,164,155,146,137], False],
-            'SAR': [[40,38,35,31,26], False],
-            'PU': [[16,14,11,8,4], False],
-            'SR': [[11.3,11.7,12.2,12.7,13.3], True],
-            'RUN': [[10.75,11.5,12.42,13.17,14.17], True]
+            'SU': [[30,26,22,18,14], False],
+            'SBJ': [[170,162,153,144,135], False],
+            'SAR': [[41,39,36,32,27], False],
+            'PU': [[16,13,10,7,3], False],
+            'SR': [[11.3,11.7,12.2,12.7,13.2], True],
+            'RUN': [[14.31,15.30,16.30,17.30,18.30], True]
         }
     },
     14: {
         'm': {
-            'SU': [[40,36,32,28,24], False],
-            'SBJ': [[218,210,202,194,186], False],
-            'SAR': [[41,39,36,32,27], False],
-            'PU': [[10,9,8,7,6], False],
-            'SR': [[10.2,10.6,11.0,11.5,12.0], True],
-            'RUN': [[9.0,9.75,10.5,11.33,12.08], True]
+            'SU': [[42,40,37,33,29], False],
+            'SBJ': [[225,216,206,196,186], False],
+            'SAR': [[43,40,36,32,27], False],
+            'PU': [[26,23,18,13,8], False],
+            'SR': [[10.2,10.4,10.8,11.2,11.6], True],
+            'RUN': [[11.01,12.00,13.00,14.10,15.20], True]
         },
         'f': {
-            'SU': [[33,29,25,21,17], False],
-            'SBJ': [[176,168,159,150,141], False],
-            'SAR': [[41,39,36,32,27], False],
-            'PU': [[17,15,12,9,5], False],
-            'SR': [[11.1,11.5,12.0,12.5,13.1], True],
-            'RUN': [[10.5,11.25,12.17,12.92,13.92], True]
+            'SU': [[30,28,24,20,16], False],
+            'SBJ': [[177,169,160,151,142], False],
+            'SAR': [[43,41,38,34,29], False],
+            'PU': [[16,14,10,7,3], False],
+            'SR': [[11.5,11.8,12.2,12.6,13.0], True],
+            'RUN': [[14.21,15.20,16.20,17.20,18.20], True]
         }
     },
     15: {
         'm': {
-            'SU': [[42,38,34,30,26], False],
-            'SBJ': [[228,220,212,204,196], False],
-            'SAR': [[42,40,37,33,28], False],
-            'PU': [[12,11,10,9,8], False],
-            'SR': [[9.9,10.3,10.7,11.2,11.7], True],
-            'RUN': [[8.67,9.42,10.17,11.0,11.75], True]
+            'SU': [[42,40,37,34,30], False],
+            'SBJ': [[237,228,218,208,198], False],
+            'SAR': [[45,42,38,34,29], False],
+            'PU': [[7,6,5,3,1], False],
+            'SR': [[10.2,10.3,10.5,10.9,11.3], True],
+            'RUN': [[10.41,11.40,12.40,13.40,14.40], True]
         },
         'f': {
-            'SU': [[35,31,27,23,19], False],
-            'SBJ': [[180,172,163,154,145], False],
-            'SAR': [[42,40,37,33,28], False],
-            'PU': [[18,16,13,10,6], False],
-            'SR': [[10.9,11.3,11.8,12.3,12.9], True],
-            'RUN': [[10.25,11.0,11.92,12.67,13.67], True]
+            'SU': [[30,29,25,21,17], False],
+            'SBJ': [[182,174,165,156,147], False],
+            'SAR': [[45,43,39,35,30], False],
+            'PU': [[16,14,10,7,3], False],
+            'SR': [[11.3,11.6,12.0,12.4,12.8], True],
+            'RUN': [[14.11,15.10,16.10,17.10,18.10], True]
         }
     },
     16: {
         'm': {
-            'SU': [[44,40,36,32,28], False],
-            'SBJ': [[238,230,222,214,206], False],
-            'SAR': [[43,41,38,34,29], False],
-            'PU': [[14,13,12,11,10], False],
-            'SR': [[9.6,10.0,10.4,10.9,11.4], True],
-            'RUN': [[8.33,9.08,9.83,10.67,11.42], True]
+            'SU': [[42,40,37,34,31], False],
+            'SBJ': [[245,236,226,216,206], False],
+            'SAR': [[47,44,40,36,31], False],
+            'PU': [[8,7,5,3,1], False],
+            'SR': [[10.2,10.3,10.5,10.7,11.1], True],
+            'RUN': [[10.31,11.30,12.20,13.20,14.10], True]
         },
         'f': {
-            'SU': [[37,33,29,25,21], False],
-            'SBJ': [[184,176,167,158,149], False],
-            'SAR': [[43,41,38,34,29], False],
-            'PU': [[19,17,14,11,7], False],
-            'SR': [[10.7,11.1,11.6,12.1,12.7], True],
-            'RUN': [[10.0,10.75,11.67,12.42,13.42], True]
+            'SU': [[30,29,26,22,18], False],
+            'SBJ': [[186,178,169,160,151], False],
+            'SAR': [[46,44,40,36,31], False],
+            'PU': [[17,14,11,7,3], False],
+            'SR': [[11.3,11.5,11.8,12.2,12.6], True],
+            'RUN': [[14.01,15.00,16.00,17.00,17.50], True]
+        }
+    },
+    17: {
+        'm': {
+            'SU': [[42,40,37,34,31], False],
+            'SBJ': [[249,240,230,220,210], False],
+            'SAR': [[48,45,41,37,32], False],
+            'PU': [[9,8,6,4,2], False],
+            'SR': [[10.2,10.3,10.5,10.7,10.9], True],
+            'RUN': [[10.21,11.10,12.00,12.50,13.40], True]
+        },
+        'f': {
+            'SU': [[30,29,27,23,19], False],
+            'SBJ': [[189,181,172,163,154], False],
+            'SAR': [[46,44,40,36,32], False],
+            'PU': [[17,14,11,7,3], False],
+            'SR': [[11.3,11.5,11.8,12.1,12.5], True],
+            'RUN': [[14.01,14.50,15.50,16.40,17.30], True]
+        }
+    },
+    18: {
+        'm': {
+            'SU': [[42,40,37,34,31], False],
+            'SBJ': [[251,242,232,222,212], False],
+            'SAR': [[48,45,41,37,32], False],
+            'PU': [[10,9,7,5,3], False],
+            'SR': [[10.2,10.3,10.5,10.7,10.9], True],
+            'RUN': [[10.21,11.10,11.50,12.40,13.30], True]
+        },
+        'f': {
+            'SU': [[30,29,27,24,20], False],
+            'SBJ': [[192,183,174,165,156], False],
+            'SAR': [[46,44,40,36,32], False],
+            'PU': [[17,15,11,8,4], False],
+            'SR': [[11.3,11.5,11.8,12.1,12.4], True],
+            'RUN': [[14.01,14.50,15.40,16.30,17.20], True]
+        }
+    },
+    19: {
+        'm': {
+            'SU': [[42,40,37,34,31], False],
+            'SBJ': [[251,242,232,222,212], False],
+            'SAR': [[48,45,41,37,32], False],
+            'PU': [[10,9,7,5,3], False],
+            'SR': [[10.2,10.3,10.5,10.7,10.9], True],
+            'RUN': [[10.21,11.00,11.40,12.30,13.20], True]
+        },
+        'f': {
+            'SU': [[30,29,27,24,21], False],
+            'SBJ': [[195,185,174,165,156], False],
+            'SAR': [[45,43,39,36,32], False],
+            'PU': [[17,15,11,8,5], False],
+            'SR': [[11.3,11.5,11.8,12.1,12.4], True],
+            'RUN': [[14.21,14.50,15.30,16.20,17.10], True]
+        }
+    },
+    20: {
+        'm': {
+            'SU': [[39,37,34,31,28], False],
+            'SBJ': [[242,234,225,216,207], False],
+            'SAR': [[47,44,40,36,32], False],
+            'PU': [[10,9,7,5,3], False],
+            'SR': [[10.4,10.5,10.7,10.9,11.1], True],
+            'RUN': [[10.21,11.00,11.40,12.20,13.00], True]
+        },
+        'f': {
+            'SU': [[28,27,25,23,21], False],
+            'SBJ': [[197,186,174,162,150], False],
+            'SAR': [[43,41,38,35,31], False],
+            'PU': [[17,15,11,8,5], False],
+            'SR': [[11.6,11.8,12.1,12.4,12.7], True],
+            'RUN': [[15.01,15.30,16.00,16.30,17.00], True]
         }
     }
 }
@@ -1088,74 +1161,104 @@ def sleep_tracker():
 
 # Exercise Logger
 def exercise_logger():
-    st.header("💪 Exercise Logger")
+    st.header("💪 Exercise Log")
+    st.write("View your workout history and add manual entries")
     
-    with st.form("exercise_form"):
-        exercise_name = st.text_input("Exercise Name", placeholder="e.g., Running, Swimming")
+    user_data = get_user_data()
+    
+    # Manual entry form
+    with st.expander("➕ Add Manual Entry", expanded=False):
+        st.write("Add a workout that you didn't track with the timer")
         
-        col1, col2 = st.columns(2)
-        with col1:
-            duration = st.number_input("Duration (minutes)", min_value=1, max_value=300, value=30)
-        with col2:
-            intensity = st.selectbox("Intensity", ["Low", "Medium", "High"])
-        
-        notes = st.text_area("Notes", placeholder="Any additional notes...")
-        
-        submitted = st.form_submit_button("Log Exercise")
-        
-        if submitted:
-            if exercise_name:
-                user_data = get_user_data()
-                user_data['exercises'].insert(0, {
-                    'date': datetime.now().strftime('%Y-%m-%d'),
-                    'name': exercise_name,
-                    'duration': duration,
-                    'intensity': intensity,
-                    'notes': notes
-                })
-                
-                # Calculate house points (1 hour = 1 point)
-                if user_data.get('role') == 'student' and user_data.get('house'):
-                    hours_earned = duration / 60.0
-                    user_data['total_workout_hours'] = user_data.get('total_workout_hours', 0) + hours_earned
-                    user_data['house_points_contributed'] = user_data.get('house_points_contributed', 0) + hours_earned
+        with st.form("exercise_form"):
+            exercise_name = st.text_input("Exercise Name", placeholder="e.g., Running, Swimming")
+            
+            col1, col2 = st.columns(2)
+            with col1:
+                duration = st.number_input("Duration (minutes)", min_value=1, max_value=300, value=30)
+            with col2:
+                intensity = st.selectbox("Intensity", ["Low", "Medium", "High"])
+            
+            notes = st.text_area("Notes", placeholder="Any additional notes...")
+            
+            submitted = st.form_submit_button("Log Exercise")
+            
+            if submitted:
+                if exercise_name:
+                    user_data['exercises'].insert(0, {
+                        'date': datetime.now().strftime('%Y-%m-%d'),
+                        'name': exercise_name,
+                        'duration': duration,
+                        'intensity': intensity,
+                        'notes': notes
+                    })
                     
-                    # Show house points earned
-                    points_display = f"+{hours_earned:.1f} points for {user_data['house'].title()} House! 🏠"
-                
-                update_user_data(user_data)
-                st.success("Exercise logged successfully!")
-                
-                # Show house points if applicable
-                if user_data.get('role') == 'student' and user_data.get('house'):
-                    st.info(f"🏠 {points_display}")
-                
-                st.rerun()
-            else:
-                st.error("Please enter exercise name")
+                    # Calculate house points (1 hour = 1 point)
+                    if user_data.get('role') == 'student' and user_data.get('house'):
+                        hours_earned = duration / 60.0
+                        user_data['total_workout_hours'] = user_data.get('total_workout_hours', 0) + hours_earned
+                        user_data['house_points_contributed'] = user_data.get('house_points_contributed', 0) + hours_earned
+                        
+                        # Show house points earned
+                        points_display = f"+{hours_earned:.1f} points for {user_data['house'].title()} House! 🏠"
+                    
+                    update_user_data(user_data)
+                    st.success("Exercise logged successfully!")
+                    
+                    # Show house points if applicable
+                    if user_data.get('role') == 'student' and user_data.get('house'):
+                        st.info(f"🏠 {points_display}")
+                    
+                    st.rerun()
+                else:
+                    st.error("Please enter exercise name")
+    
+    st.write("")
     
     # Display exercise history
-    user_data = get_user_data()
     if user_data['exercises']:
-        st.subheader("Recent Exercises")
+        st.subheader("📊 Workout History")
+        
+        # Summary stats
+        col1, col2, col3 = st.columns(3)
+        
+        total_workouts = len(user_data['exercises'])
+        total_minutes = sum(ex['duration'] for ex in user_data['exercises'])
+        total_hours = total_minutes / 60
+        
+        # This week's workouts
+        week_ago = (datetime.now() - timedelta(days=7)).strftime('%Y-%m-%d')
+        this_week = [ex for ex in user_data['exercises'] if ex['date'] >= week_ago]
+        
+        with col1:
+            st.metric("Total Workouts", total_workouts)
+        with col2:
+            st.metric("Total Time", f"{total_hours:.1f} hrs")
+        with col3:
+            st.metric("This Week", len(this_week))
+        
+        st.write("")
+        
+        # Full workout table
         df = pd.DataFrame(user_data['exercises'])
         st.dataframe(df[['date', 'name', 'duration', 'intensity']], use_container_width=True, hide_index=True)
         
         # Show summary chart
-        if len(user_data['exercises']) > 0:
-            exercise_counts = {}
-            for ex in user_data['exercises']:
-                exercise_counts[ex['name']] = exercise_counts.get(ex['name'], 0) + 1
-            
-            df_chart = pd.DataFrame({
-                'Exercise': list(exercise_counts.keys()),
-                'Count': list(exercise_counts.values())
-            })
-            df_chart = df_chart.set_index('Exercise')
-            st.subheader("Exercise Frequency")
-            st.bar_chart(df_chart)
+        st.write("")
+        st.subheader("📈 Exercise Frequency")
+        
+        exercise_counts = {}
+        for ex in user_data['exercises']:
+            exercise_counts[ex['name']] = exercise_counts.get(ex['name'], 0) + 1
+        
+        df_chart = pd.DataFrame({
+            'Exercise': list(exercise_counts.keys()),
+            'Count': list(exercise_counts.values())
+        })
+        df_chart = df_chart.set_index('Exercise')
+        st.bar_chart(df_chart)
     else:
-        st.info("No exercises logged yet.")
+        st.info("No exercises logged yet. Use the Workout Timer to track your workouts!")
 
 # Goal Setting
 def goal_setting():
@@ -3707,9 +3810,8 @@ def advanced_metrics():
     user_data = get_user_data()
     
     # Create tabs
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3 = st.tabs([
         "🔥 BMR & Calories",
-        "📊 Body Composition",
         "❤️ Heart Rate Zones",
         "💧 Hydration Tracker"
     ])
@@ -3873,152 +3975,7 @@ def advanced_metrics():
             })
             update_user_data(user_data)
     
-    with tab4:
-        st.subheader("📊 Body Composition Tracking")
-        st.write("Track body fat percentage and lean mass")
-        
-        # Body Fat Percentage Calculator (Navy Method)
-        st.write("### Calculate Body Fat Percentage")
-        st.write("Using the Navy Method (most accurate without calipers)")
-        
-        if user_data.get('bmi_history'):
-            latest_bmi = user_data['bmi_history'][-1]
-            default_weight = latest_bmi['weight']
-            default_height_cm = latest_bmi['height'] * 100
-        else:
-            default_weight = 60.0
-            default_height_cm = 165.0
-        
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            bf_weight = st.number_input("Weight (kg)", min_value=30.0, max_value=150.0, 
-                                       value=float(default_weight), step=0.1, key="bf_weight")
-            bf_height = st.number_input("Height (cm)", min_value=100.0, max_value=250.0, 
-                                       value=float(default_height_cm), step=0.5, key="bf_height")
-        
-        with col2:
-            neck = st.number_input("Neck circumference (cm)", min_value=20.0, max_value=60.0, 
-                                  value=35.0, step=0.5, key="neck")
-            waist = st.number_input("Waist circumference (cm)", min_value=40.0, max_value=150.0, 
-                                   value=75.0, step=0.5, key="waist")
-            
-            if user_data.get('gender') == 'f':
-                hips = st.number_input("Hip circumference (cm)", min_value=50.0, max_value=150.0, 
-                                      value=90.0, step=0.5, key="hips")
-        
-        if st.button("Calculate Body Fat %", type="primary"):
-            # Navy Method Formula
-            gender = user_data.get('gender', 'm')
-            
-            if gender == 'm':
-                body_fat = (495 / (1.0324 - 0.19077 * (waist - neck) / 2.54 + 0.15456 * bf_height / 2.54)) - 450
-            else:
-                body_fat = (495 / (1.29579 - 0.35004 * (waist + hips - neck) / 2.54 + 0.22100 * bf_height / 2.54)) - 450
-            
-            # Ensure reasonable range
-            body_fat = max(5, min(body_fat, 50))
-            
-            # Calculate lean mass
-            fat_mass = bf_weight * (body_fat / 100)
-            lean_mass = bf_weight - fat_mass
-            
-            # Classifications
-            if gender == 'm':
-                if body_fat < 6:
-                    category = "Essential Fat"
-                    color = "#ff9800"
-                elif body_fat < 14:
-                    category = "Athletes"
-                    color = "#4caf50"
-                elif body_fat < 18:
-                    category = "Fitness"
-                    color = "#8bc34a"
-                elif body_fat < 25:
-                    category = "Average"
-                    color = "#2196f3"
-                else:
-                    category = "Above Average"
-                    color = "#f44336"
-            else:
-                if body_fat < 14:
-                    category = "Essential Fat"
-                    color = "#ff9800"
-                elif body_fat < 21:
-                    category = "Athletes"
-                    color = "#4caf50"
-                elif body_fat < 25:
-                    category = "Fitness"
-                    color = "#8bc34a"
-                elif body_fat < 32:
-                    category = "Average"
-                    color = "#2196f3"
-                else:
-                    category = "Above Average"
-                    color = "#f44336"
-            
-            # Display results
-            st.write("---")
-            st.write("### Your Body Composition")
-            
-            col1, col2, col3 = st.columns(3)
-            
-            with col1:
-                st.markdown(f"""
-                <div class="stat-card" style="background: {color}; color: white;">
-                    <h3>Body Fat %</h3>
-                    <h1>{body_fat:.1f}%</h1>
-                    <p>{category}</p>
-                </div>
-                """, unsafe_allow_html=True)
-            
-            with col2:
-                st.metric("Fat Mass", f"{fat_mass:.1f} kg")
-                st.metric("Lean Mass", f"{lean_mass:.1f} kg")
-            
-            with col3:
-                st.write("**Ideal Ranges:**")
-                if gender == 'm':
-                    st.write("Athletes: 6-13%")
-                    st.write("Fitness: 14-17%")
-                    st.write("Average: 18-24%")
-                else:
-                    st.write("Athletes: 14-20%")
-                    st.write("Fitness: 21-24%")
-                    st.write("Average: 25-31%")
-            
-            # Save to user data
-            if 'body_composition' not in user_data:
-                user_data['body_composition'] = []
-            
-            user_data['body_composition'].append({
-                'date': datetime.now().strftime('%Y-%m-%d'),
-                'body_fat_percent': round(body_fat, 1),
-                'fat_mass': round(fat_mass, 1),
-                'lean_mass': round(lean_mass, 1),
-                'weight': bf_weight,
-                'neck': neck,
-                'waist': waist
-            })
-            update_user_data(user_data)
-            
-            # Show trend if multiple measurements
-            if len(user_data['body_composition']) > 1:
-                st.write("")
-                st.write("### Progress Trend")
-                
-                df = pd.DataFrame(user_data['body_composition'])
-                
-                col1, col2 = st.columns(2)
-                with col1:
-                    st.line_chart(df.set_index('date')['body_fat_percent'])
-                    st.write("Body Fat % Over Time")
-                
-                with col2:
-                    st.line_chart(df.set_index('date')[['fat_mass', 'lean_mass']])
-                    st.write("Fat vs Lean Mass")
-    
-    with tab3:
+    with tab2:
         st.subheader("❤️ Heart Rate Training Zones")
         st.write("Optimize your training with heart rate zones")
         
@@ -4129,7 +4086,7 @@ def advanced_metrics():
             update_user_data(user_data)
             st.success("Resting heart rate saved!")
     
-    with tab4:
+    with tab3:
         st.subheader("💧 Hydration Calculator & Tracker")
         st.write("Stay properly hydrated for optimal performance")
         
@@ -4934,453 +4891,177 @@ def show_mock_nutrition_data(food_query):
 
 # Workout Timer with Audio
 def workout_timer():
-    st.header("⏱️ Workout Timer & Audio Coach")
-    st.write("Interactive timers with voice countdown and workout routines")
+    st.header("⏱️ Workout Timer & Logger")
+    st.write("Time your workout in real-time and automatically log it")
     
     user_data = get_user_data()
     
-    # Create tabs
-    tab1, tab2, tab3, tab4 = st.tabs([
-        "⏰ Interval Timer",
-        "🏃 NAPFA Timer",
-        "💪 Custom Routine",
-        "🎵 Audio Settings"
-    ])
+    # Initialize session state for timer
+    if 'timer_running' not in st.session_state:
+        st.session_state.timer_running = False
+    if 'timer_seconds' not in st.session_state:
+        st.session_state.timer_seconds = 0
+    if 'timer_start_time' not in st.session_state:
+        st.session_state.timer_start_time = None
+    if 'workout_name' not in st.session_state:
+        st.session_state.workout_name = ""
+    if 'workout_intensity' not in st.session_state:
+        st.session_state.workout_intensity = "Medium"
+    if 'workout_notes' not in st.session_state:
+        st.session_state.workout_notes = ""
     
-    with tab1:
-        st.subheader("⏰ Interval Timer (HIIT/Tabata)")
-        st.write("Perfect for high-intensity interval training")
+    # Workout details (enter before starting timer)
+    if not st.session_state.timer_running:
+        st.write("### 📝 Workout Details")
         
         col1, col2 = st.columns(2)
         
         with col1:
-            work_duration = st.number_input("Work Duration (seconds)", 
-                                           min_value=5, max_value=300, value=30, step=5)
-            rest_duration = st.number_input("Rest Duration (seconds)", 
-                                           min_value=5, max_value=180, value=15, step=5)
+            workout_name = st.text_input(
+                "Exercise Name", 
+                value=st.session_state.workout_name,
+                placeholder="e.g., Running, Swimming, Gym"
+            )
+            st.session_state.workout_name = workout_name
         
         with col2:
-            rounds = st.number_input("Number of Rounds", 
-                                    min_value=1, max_value=50, value=8, step=1)
-            prep_time = st.number_input("Preparation Time (seconds)", 
-                                       min_value=0, max_value=30, value=10, step=5)
+            intensity = st.selectbox(
+                "Intensity", 
+                ["Low", "Medium", "High"],
+                index=["Low", "Medium", "High"].index(st.session_state.workout_intensity)
+            )
+            st.session_state.workout_intensity = intensity
         
-        # Calculate total time
-        total_time = prep_time + (rounds * (work_duration + rest_duration))
-        total_minutes = total_time // 60
-        total_seconds = total_time % 60
+        notes = st.text_area(
+            "Notes (optional)", 
+            value=st.session_state.workout_notes,
+            placeholder="Any additional notes about your workout..."
+        )
+        st.session_state.workout_notes = notes
         
-        st.info(f"⏱️ **Total Workout Time:** {total_minutes}m {total_seconds}s")
-        
-        # Pre-built HIIT templates
         st.write("")
-        st.write("**Quick Templates:**")
+    
+    # Timer display
+    if st.session_state.timer_running:
+        elapsed = st.session_state.timer_seconds
         
-        template_col1, template_col2, template_col3 = st.columns(3)
+        hours = elapsed // 3600
+        minutes = (elapsed % 3600) // 60
+        seconds = elapsed % 60
         
-        with template_col1:
-            if st.button("Tabata (20s/10s x8)"):
-                st.session_state.interval_template = {
-                    'work': 20, 'rest': 10, 'rounds': 8, 'prep': 10
-                }
-        
-        with template_col2:
-            if st.button("Standard HIIT (30s/15s x10)"):
-                st.session_state.interval_template = {
-                    'work': 30, 'rest': 15, 'rounds': 10, 'prep': 10
-                }
-        
-        with template_col3:
-            if st.button("Sprint Intervals (45s/30s x6)"):
-                st.session_state.interval_template = {
-                    'work': 45, 'rest': 30, 'rounds': 6, 'prep': 15
-                }
-        
-        # Timer display (simulated - real implementation would use JavaScript/HTML)
-        st.write("")
-        st.write("### Timer Display")
-        
-        # Create a placeholder for timer
-        timer_placeholder = st.empty()
-        
-        # Audio cues description
-        st.markdown("""
-        <div class="stat-card">
-            <h3>🔊 Audio Cues</h3>
-            <p><strong>Preparation:</strong> "Get ready... 3, 2, 1, GO!"</p>
-            <p><strong>Work Phase:</strong> "Work! Push yourself!" + countdown beeps (last 5 seconds)</p>
-            <p><strong>Rest Phase:</strong> "Rest. Catch your breath." + "Next round in 3, 2, 1"</p>
-            <p><strong>Halfway:</strong> "Halfway there! Keep going!"</p>
-            <p><strong>Final Round:</strong> "Final round! Give it everything!"</p>
-            <p><strong>Complete:</strong> "Workout complete! Great job!"</p>
+        # Large timer display
+        st.markdown(f"""
+        <div class="stat-card" style="background: linear-gradient(135deg, {SST_COLORS['red']} 0%, #b71c1c 100%); color: white; text-align: center;">
+            <h2 style="color: white; margin-bottom: 10px;">🏃 Workout in Progress</h2>
+            <h3 style="color: white; margin-bottom: 5px;">{st.session_state.workout_name or 'Workout'}</h3>
+            <h1 style="font-size: 96px; margin: 30px 0; font-family: monospace; color: white; font-weight: bold;">
+                {hours:02d}:{minutes:02d}:{seconds:02d}
+            </h1>
+            <p style="color: white; font-size: 18px;">Intensity: {st.session_state.workout_intensity}</p>
         </div>
         """, unsafe_allow_html=True)
         
-        # Start button (in production, this would trigger actual timer)
-        if st.button("▶️ Start Interval Timer", type="primary", key="start_interval"):
-            st.success("🎵 Timer would start with audio cues!")
-            st.info("""
-            **Timer Sequence:**
-            1. Prep time: {prep_time}s with "Get ready" countdown
-            2. Round 1-{rounds}: {work_duration}s work + {rest_duration}s rest
-            3. Audio beeps at 5, 4, 3, 2, 1 before transitions
-            4. Motivational cues at halfway and final round
-            5. Completion chime and celebration!
-            
-            *Note: Full interactive timer with audio will be available in deployed version*
-            """.format(prep_time=prep_time, rounds=rounds, work_duration=work_duration, rest_duration=rest_duration))
-            
-            # Log workout
-            exercise_name = f"Interval Training ({work_duration}s/{rest_duration}s x{rounds})"
-            user_data['exercises'].insert(0, {
-                'date': datetime.now().strftime('%Y-%m-%d'),
-                'name': exercise_name,
-                'duration': total_minutes,
-                'intensity': 'High',
-                'notes': f'HIIT session'
-            })
-            update_user_data(user_data)
-            st.balloons()
-    
-    with tab4:
-        st.subheader("🏃 NAPFA Component Timers")
-        st.write("Specialized timers for each NAPFA test")
+        st.write("")
         
-        napfa_component = st.selectbox(
-            "Select Component",
-            ["Sit-Ups (1 minute)", "Pull-Ups (30 seconds)", "Shuttle Run Practice", 
-             "2.4km Run Pacer", "Sit & Reach Hold"]
-        )
-        
-        if napfa_component == "Sit-Ups (1 minute)":
-            st.write("### 💪 Sit-Ups Timer")
-            st.write("**Duration:** 60 seconds")
-            
-            st.markdown("""
-            <div class="stat-card" style="background: linear-gradient(135deg, {0} 0%, #1565c0 100%); color: white;">
-                <h2>Sit-Ups Protocol</h2>
-                <p><strong>Start:</strong> "Ready... Set... GO!"</p>
-                <p><strong>Every 10s:</strong> "10 seconds... 20 seconds..." (pace tracking)</p>
-                <p><strong>30s:</strong> "Halfway! Keep your pace!"</p>
-                <p><strong>Last 10s:</strong> Rapid countdown "10, 9, 8, 7..."</p>
-                <p><strong>End:</strong> "STOP! Count complete."</p>
-            </div>
-            """.format(SST_COLORS['blue']), unsafe_allow_html=True)
-            
-            target_reps = st.number_input("Target Reps", min_value=10, max_value=60, value=35)
-            
-            if st.button("▶️ Start Sit-Ups Timer", type="primary"):
-                st.success("🎵 60-second timer started with audio cues!")
-                st.info("💡 Aim for steady pace: ~{:.1f} seconds per rep".format(60/target_reps))
-        
-        elif napfa_component == "Pull-Ups (30 seconds)":
-            st.write("### 🏋️ Pull-Ups Timer")
-            st.write("**Duration:** 30 seconds")
-            
-            st.markdown("""
-            <div class="stat-card" style="background: linear-gradient(135deg, {0} 0%, #1565c0 100%); color: white;">
-                <h2>Pull-Ups Protocol</h2>
-                <p><strong>Start:</strong> "Ready... Set... GO!"</p>
-                <p><strong>Every 5s:</strong> "5 seconds... 10 seconds..."</p>
-                <p><strong>15s:</strong> "Halfway! Keep pulling!"</p>
-                <p><strong>Last 5s:</strong> "5, 4, 3, 2, 1"</p>
-                <p><strong>End:</strong> "STOP! Time's up."</p>
-            </div>
-            """.format(SST_COLORS['red']), unsafe_allow_html=True)
-            
-            if st.button("▶️ Start Pull-Ups Timer", type="primary"):
-                st.success("🎵 30-second timer started!")
-        
-        elif napfa_component == "Shuttle Run Practice":
-            st.write("### 🏃 Shuttle Run Timer")
-            st.write("**Practice with timing cues**")
-            
-            st.markdown("""
-            <div class="stat-card">
-                <h3>Shuttle Run Protocol</h3>
-                <p><strong>Beep 1:</strong> "Ready... Set... GO!" (start first 9.14m)</p>
-                <p><strong>Turn 1:</strong> "TURN! Go!" (at ~4.5 seconds)</p>
-                <p><strong>Turn 2:</strong> "TURN! Go!" (at ~9 seconds)</p>
-                <p><strong>Turn 3:</strong> "TURN! Push!" (at ~13.5 seconds)</p>
-                <p><strong>Finish:</strong> "FINISH! Cross the line!" (at ~18 seconds)</p>
-                <p><em>Total distance: 4 x 9.14m = 36.56m</em></p>
-            </div>
-            """, unsafe_allow_html=True)
-            
-            if st.button("▶️ Start Shuttle Run Timer", type="primary"):
-                st.success("🎵 Shuttle run timer started with turn cues!")
-        
-        elif napfa_component == "2.4km Run Pacer":
-            st.write("### 🏃 2.4km Run Pacer")
-            st.write("Audio pace guidance for your target time")
-            
-            target_time = st.text_input("Target Time (min:sec)", value="10:30", 
-                                       placeholder="e.g., 10:30")
-            
-            try:
-                time_parts = target_time.split(':')
-                target_minutes = int(time_parts[0])
-                target_seconds = int(time_parts[1])
-                total_target_seconds = target_minutes * 60 + target_seconds
-                
-                # Calculate lap times (assuming 6 laps = 400m each = 2400m)
-                lap_time = total_target_seconds / 6
-                lap_minutes = int(lap_time // 60)
-                lap_seconds = int(lap_time % 60)
-                
-                st.info(f"🎯 **Target Pace:** {lap_minutes}:{lap_seconds:02d} per 400m lap")
-                
-                st.markdown("""
-                <div class="stat-card">
-                    <h3>Pace Audio Cues</h3>
-                    <p><strong>Start:</strong> "Ready to run 2.4km. Target time: {target}. GO!"</p>
-                    <p><strong>Each 400m:</strong> "Lap X complete. Time: X:XX. {pace_status}"</p>
-                    <p><strong>1200m (Halfway):</strong> "Halfway! You're {status}. {encouragement}"</p>
-                    <p><strong>2000m:</strong> "400m to go! Pick up the pace!"</p>
-                    <p><strong>Final 200m:</strong> "Final sprint! Give it everything!"</p>
-                    <p><strong>Finish:</strong> "Done! Time: X:XX. {result}"</p>
-                </div>
-                """.format(target=target_time), unsafe_allow_html=True)
-                
-                if st.button("▶️ Start 2.4km Pacer", type="primary"):
-                    st.success(f"🎵 Pacer started! Target: {target_time}")
-                    st.info("💡 GPS tracking and lap timing would be enabled in mobile version")
-            
-            except:
-                st.error("Invalid time format. Use MM:SS (e.g., 10:30)")
-        
-        else:  # Sit & Reach Hold
-            st.write("### 🧘 Sit & Reach Hold Timer")
-            st.write("Hold your maximum reach for 2 seconds")
-            
-            st.markdown("""
-            <div class="stat-card">
-                <h3>Hold Protocol</h3>
-                <p><strong>Setup:</strong> "Position yourself... reach forward slowly"</p>
-                <p><strong>Reach max:</strong> "Hold steady... 2... 1... recorded!"</p>
-                <p><strong>Result:</strong> "Measurement: XX cm"</p>
-            </div>
-            """, unsafe_allow_html=True)
-            
-            if st.button("▶️ Start Hold Timer", type="primary"):
-                st.success("🎵 2-second hold timer started!")
-    
-    with tab3:
-        st.subheader("💪 Custom Workout Routine Builder")
-        st.write("Create your own timed workout routine")
-        
-        # Initialize routine in session state
-        if 'workout_routine' not in st.session_state:
-            st.session_state.workout_routine = []
-        
-        st.write("### Build Your Routine")
-        
-        # Add exercise
-        col1, col2, col3 = st.columns(3)
-        
-        with col1:
-            exercise_name = st.text_input("Exercise Name", placeholder="e.g., Push-ups")
-        
+        # Stop button
+        col1, col2, col3 = st.columns([1, 1, 1])
         with col2:
-            exercise_duration = st.number_input("Duration (seconds)", 
-                                               min_value=5, max_value=300, value=30, step=5)
-        
-        with col3:
-            exercise_rest = st.number_input("Rest After (seconds)", 
-                                           min_value=0, max_value=180, value=10, step=5)
-        
-        if st.button("➕ Add to Routine"):
-            if exercise_name:
-                st.session_state.workout_routine.append({
-                    'name': exercise_name,
-                    'duration': exercise_duration,
-                    'rest': exercise_rest
-                })
-                st.success(f"Added: {exercise_name}")
-                st.rerun()
-        
-        # Display current routine
-        if st.session_state.workout_routine:
-            st.write("")
-            st.write("### Your Routine")
-            
-            total_workout_time = sum(ex['duration'] + ex['rest'] for ex in st.session_state.workout_routine)
-            st.metric("Total Time", f"{total_workout_time // 60}m {total_workout_time % 60}s")
-            
-            for idx, exercise in enumerate(st.session_state.workout_routine):
-                col1, col2, col3, col4 = st.columns([3, 2, 2, 1])
+            if st.button("⏹️ Stop & Log Workout", type="primary", use_container_width=True):
+                # Calculate duration in minutes
+                duration_mins = st.session_state.timer_seconds // 60
                 
-                with col1:
-                    st.write(f"**{idx + 1}. {exercise['name']}**")
-                
-                with col2:
-                    st.write(f"⏱️ {exercise['duration']}s")
-                
-                with col3:
-                    st.write(f"😴 {exercise['rest']}s rest")
-                
-                with col4:
-                    if st.button("🗑️", key=f"delete_ex_{idx}"):
-                        st.session_state.workout_routine.pop(idx)
-                        st.rerun()
-            
-            # Start routine
-            st.write("")
-            
-            col1, col2 = st.columns(2)
-            with col1:
-                if st.button("▶️ Start Routine", type="primary", key="start_custom"):
-                    st.success("🎵 Custom routine started!")
-                    
-                    # Show sequence
-                    st.write("**Routine Sequence:**")
-                    for idx, ex in enumerate(st.session_state.workout_routine):
-                        st.write(f"{idx + 1}. {ex['name']} - {ex['duration']}s")
-                        if ex['rest'] > 0:
-                            st.write(f"   Rest - {ex['rest']}s")
-                    
-                    # Log workout
-                    total_duration = total_workout_time // 60
+                if duration_mins > 0:
+                    # Log the workout
                     user_data['exercises'].insert(0, {
                         'date': datetime.now().strftime('%Y-%m-%d'),
-                        'name': 'Custom Routine',
-                        'duration': total_duration,
-                        'intensity': 'Medium',
-                        'notes': f'{len(st.session_state.workout_routine)} exercises'
+                        'name': st.session_state.workout_name or 'Timed Workout',
+                        'duration': duration_mins,
+                        'intensity': st.session_state.workout_intensity,
+                        'notes': st.session_state.workout_notes
                     })
+                    
+                    # Calculate house points (1 hour = 1 point)
+                    house_points_msg = ""
+                    if user_data.get('role') == 'student' and user_data.get('house'):
+                        hours_earned = duration_mins / 60.0
+                        user_data['total_workout_hours'] = user_data.get('total_workout_hours', 0) + hours_earned
+                        user_data['house_points_contributed'] = user_data.get('house_points_contributed', 0) + hours_earned
+                        house_points_msg = f"🏠 +{hours_earned:.1f} points for {user_data['house'].title()} House!"
+                    
                     update_user_data(user_data)
-            
-            with col2:
-                if st.button("🗑️ Clear Routine"):
-                    st.session_state.workout_routine = []
+                    
+                    # Reset timer
+                    st.session_state.timer_running = False
+                    st.session_state.timer_seconds = 0
+                    st.session_state.workout_name = ""
+                    st.session_state.workout_notes = ""
+                    
+                    st.success(f"✅ Workout logged! Duration: {duration_mins} minutes")
+                    if house_points_msg:
+                        st.info(house_points_msg)
+                    st.balloons()
+                    time.sleep(1)
                     st.rerun()
+                else:
+                    st.warning("Workout must be at least 1 minute to log")
         
-        # Pre-built routines
-        st.write("")
-        st.write("### 📋 Pre-Built Routines")
-        
-        routine_templates = {
-            "Beginner Full Body": [
-                {"name": "Jumping Jacks", "duration": 30, "rest": 15},
-                {"name": "Push-ups", "duration": 30, "rest": 15},
-                {"name": "Squats", "duration": 30, "rest": 15},
-                {"name": "Plank", "duration": 30, "rest": 15},
-                {"name": "High Knees", "duration": 30, "rest": 15}
-            ],
-            "NAPFA Training": [
-                {"name": "Sit-ups", "duration": 60, "rest": 30},
-                {"name": "Push-ups", "duration": 45, "rest": 30},
-                {"name": "Squat Jumps", "duration": 30, "rest": 30},
-                {"name": "Pull-up Negatives", "duration": 30, "rest": 30},
-                {"name": "Sprint Intervals", "duration": 20, "rest": 40}
-            ],
-            "Core Blast": [
-                {"name": "Crunches", "duration": 45, "rest": 15},
-                {"name": "Plank", "duration": 60, "rest": 20},
-                {"name": "Russian Twists", "duration": 45, "rest": 15},
-                {"name": "Bicycle Crunches", "duration": 45, "rest": 15},
-                {"name": "Mountain Climbers", "duration": 30, "rest": 15}
-            ]
-        }
-        
-        template_cols = st.columns(3)
-        
-        for idx, (template_name, exercises) in enumerate(routine_templates.items()):
-            with template_cols[idx % 3]:
-                if st.button(f"📋 {template_name}"):
-                    st.session_state.workout_routine = exercises.copy()
-                    st.rerun()
+        # Auto-increment timer
+        st.session_state.timer_seconds += 1
+        time.sleep(1)
+        st.rerun()
     
-    with tab4:
-        st.subheader("🎵 Audio & Voice Settings")
-        st.write("Customize your workout audio experience")
+    else:
+        # Show ready state
+        st.markdown(f"""
+        <div class="stat-card" style="text-align: center;">
+            <h1 style="font-size: 72px; margin: 20px 0;">⏱️</h1>
+            <h2>Ready to start your workout</h2>
+            <p>Fill in the details above and click Start</p>
+        </div>
+        """, unsafe_allow_html=True)
         
-        # Voice settings
-        st.write("### 🗣️ Voice Coach Settings")
-        
-        voice_enabled = st.checkbox("Enable Voice Cues", value=True)
-        voice_type = st.selectbox("Voice Type", ["Male Coach", "Female Coach", "Motivational", "Calm"])
-        voice_volume = st.slider("Voice Volume", min_value=0, max_value=100, value=80, step=5)
-        
-        # Sound effects
         st.write("")
-        st.write("### 🔊 Sound Effects")
         
-        beep_enabled = st.checkbox("Enable Countdown Beeps", value=True)
-        beep_volume = st.slider("Beep Volume", min_value=0, max_value=100, value=70, step=5)
+        # Start button
+        col1, col2, col3 = st.columns([1, 1, 1])
+        with col2:
+            if st.button("▶️ Start Timer", type="primary", use_container_width=True, disabled=not st.session_state.workout_name):
+                st.session_state.timer_running = True
+                st.session_state.timer_seconds = 0
+                st.session_state.timer_start_time = datetime.now()
+                st.rerun()
         
-        completion_sound = st.selectbox(
-            "Completion Sound",
-            ["Victory Chime", "Air Horn", "Applause", "Bell", "None"]
-        )
+        if not st.session_state.workout_name:
+            st.warning("⚠️ Please enter an exercise name to start the timer")
+    
+    # Display recent exercises below
+    st.write("")
+    st.write("---")
+    
+    if user_data['exercises']:
+        st.subheader("📋 Recent Workouts")
         
-        # Motivational cues
+        # Show last 5 exercises
+        recent = user_data['exercises'][:5]
+        for ex in recent:
+            col1, col2, col3, col4 = st.columns([3, 2, 1, 1])
+            with col1:
+                st.write(f"**{ex['name']}**")
+            with col2:
+                st.write(f"📅 {ex['date']}")
+            with col3:
+                st.write(f"⏱️ {ex['duration']} min")
+            with col4:
+                intensity_emoji = {"Low": "🟢", "Medium": "🟡", "High": "🔴"}
+                st.write(f"{intensity_emoji.get(ex['intensity'], '⚪')} {ex['intensity']}")
+        
+        # Link to full exercise log
         st.write("")
-        st.write("### 💪 Motivational Cues")
-        
-        motivation_frequency = st.selectbox(
-            "Encouragement Frequency",
-            ["Every interval", "Every 2 intervals", "Halfway & Final only", "Off"]
-        )
-        
-        motivation_style = st.selectbox(
-            "Motivation Style",
-            ["Aggressive (Push harder!)", "Supportive (You got this!)", 
-             "Technical (Form check)", "Minimal"]
-        )
-        
-        # Sample phrases
-        st.write("")
-        st.write("**Sample Motivational Phrases:**")
-        
-        if motivation_style == "Aggressive (Push harder!)":
-            st.info("• 'Don't quit now!'\n• 'This is where champions are made!'\n• 'One more rep! PUSH!'")
-        elif motivation_style == "Supportive (You got this!)":
-            st.info("• 'Great job! Keep it up!'\n• 'You're doing amazing!'\n• 'Almost there, stay strong!'")
-        elif motivation_style == "Technical (Form check)":
-            st.info("• 'Check your form'\n• 'Engage your core'\n• 'Controlled movements'")
-        else:
-            st.info("• Minimal voice cues only")
-        
-        # Music integration note
-        st.write("")
-        st.write("### 🎵 Music Integration (Coming Soon)")
-        st.info("""
-        **Future Features:**
-        - Spotify integration for workout playlists
-        - BPM-matched music for running pace
-        - Auto-ducking (music lowers during voice cues)
-        - Custom playlist creator
-        """)
-        
-        # Save settings
-        if st.button("💾 Save Audio Settings", type="primary"):
-            audio_settings = {
-                'voice_enabled': voice_enabled,
-                'voice_type': voice_type,
-                'voice_volume': voice_volume,
-                'beep_enabled': beep_enabled,
-                'beep_volume': beep_volume,
-                'completion_sound': completion_sound,
-                'motivation_frequency': motivation_frequency,
-                'motivation_style': motivation_style
-            }
-            
-            user_data['audio_settings'] = audio_settings
-            update_user_data(user_data)
-            
-            st.success("✅ Audio settings saved!")
-            st.balloons()
-        
-        # Test audio
-        st.write("")
-        if st.button("🔊 Test Audio Cues"):
-            st.success("🎵 Audio test would play:")
-            st.write("1. 'Get ready... 3, 2, 1, GO!' (Voice cue)")
-            st.write("2. Beep sounds (3 short beeps)")
-            st.write("3. Motivational phrase based on your style")
-            st.write(f"4. Completion sound: {completion_sound}")
+        st.info("💡 View all workouts in the Exercise Log page")
+    else:
+        st.info("No workouts logged yet. Start your first workout above!")
 
+# Teacher Dashboard
 # Teacher Dashboard
 def teacher_dashboard():
     st.header("👨‍🏫 Teacher Dashboard")
